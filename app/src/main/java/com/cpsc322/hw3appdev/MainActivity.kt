@@ -7,10 +7,13 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import kotlin.random.Random
 
 class MainActivity : AppCompatActivity() {
 
     public var previous_num = ""
+
+    lateinit var currentOperation : (Double, Double) -> Double
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,27 +39,70 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.num7).setOnClickListener {calcText.text = buildString { append(calcText.text.toString()); append("7"); } }
         findViewById<Button>(R.id.num8).setOnClickListener {calcText.text = buildString { append(calcText.text.toString()); append("8"); } }
         findViewById<Button>(R.id.num9).setOnClickListener {calcText.text = buildString { append(calcText.text.toString()); append("9"); } }
+        findViewById<Button>(R.id.decimal).setOnClickListener {calcText.text = buildString { append(calcText.text.toString()); append("."); } }
 
-        // save the previous number, unless there is one, then do divides.
-        findViewById<Button>(R.id.divide).setOnClickListener {
-            // conduct whatever operation we want to do.
-            // clear previous operation.
-            if (previous_num != "") {
-                // get numbers
-                val currentNumber = calcText.text.toString().toDouble()
-                val prevNumber = previous_num.toDouble()
+        // :: means member refrence signature.
+        addOperation(calcText , findViewById<Button>(R.id.divide) ,
+            {num1: Double , num2 : Double -> num1 / num2}
+        )
+        addOperation(calcText , findViewById<Button>(R.id.multiply) ,
+            {num1: Double , num2 : Double -> num1 * num2}
+        )
+        addOperation(calcText , findViewById<Button>(R.id.subtract) ,
+            {num1: Double , num2 : Double -> num1 - num2}
+        )
+        addOperation(calcText , findViewById<Button>(R.id.add) ,
+            {num1: Double , num2 : Double -> num1 + num2}
+        )
+        findViewById<Button>(R.id.equal).setOnClickListener {equals()}
+        findViewById<Button>(R.id.del).setOnClickListener { calcText.text = calcText.text.toString().dropLast(1) }
+        findViewById<Button>(R.id.random).setOnClickListener { calcText.text =  Random.nextDouble(0.0, 100.0).toString()}
+        findViewById<Button>(R.id.square).setOnClickListener {
+            calcText.text = (calcText.text.toString().toDouble() * calcText.text.toString().toDouble()).toString();
+        }
+        findViewById<Button>(R.id.negate).setOnClickListener {
+            calcText.text = (calcText.text.toString().toDouble() * -1.0).toString();
+        }
 
-                // conduct operations
+    }
 
-            }
-            // empty, save the previous one.
-            else {
+    fun equals() {
+        //save the current operator... and then see what result is on the equal's click.
+        // conduct whatever operation we want to do.
+        val calcText = findViewById<TextView>(R.id.calcText)
+        // clear previous operation.
+        if (previous_num != "" && calcText.text.toString() != "") {
+            // get numbers
+            val currentNumber = calcText.text.toString().toDouble()
+            val prevNumber = previous_num.toDouble()
 
-            }
+            // conduct operations
+            val result = currentOperation(currentNumber , prevNumber)
+
+            // display result.
+            calcText.text = result.toString()
+
+            // clear previous
+            previous_num = ""
+        }
+        // empty, save the previous one.
+        else {
+            previous_num = calcText.text.toString()
+            calcText.text = ""
         }
     }
 
-    fun addOperation(currButton : Button ,) {
-
+    /**
+     * Adds a button to perform a operation for the nums.
+     */
+    fun addOperation(calcText : TextView, currButton : Button ,operation : (Double, Double) -> Double) {
+        // save the previous number, unless there is one, then do divides.
+        currButton.setOnClickListener {
+            // set prev as current .. clear current
+            previous_num = calcText.text.toString()
+            calcText.text = ""
+            // set the current operation to this.
+            currentOperation = operation
+        }
     }
 }
