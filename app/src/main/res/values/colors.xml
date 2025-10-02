@@ -2,4 +2,10 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="number">#1F7636</color>
+    <color name="number_section">#9F9F9F</color>
+    <color name="operation">#673AB7</color>
+    <color name="nonStandardOperation">#9C27B0</color>
+    <color name="important">#000000</color>
+
 </resources>
