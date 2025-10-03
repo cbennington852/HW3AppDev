@@ -41,6 +41,9 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.num9).setOnClickListener {calcText.text = buildString { append(calcText.text.toString()); append("9"); } }
         findViewById<Button>(R.id.decimal).setOnClickListener {calcText.text = buildString { append(calcText.text.toString()); append("."); } }
 
+        //////////////////////////////////////////////////////////////////
+        // Calculator buttons
+        //////////////////////////////////////////////////////////////////
         // :: means member refrence signature.
         addOperation(calcText , findViewById<Button>(R.id.divide) ,
             {num1: Double , num2 : Double -> num1 / num2}
