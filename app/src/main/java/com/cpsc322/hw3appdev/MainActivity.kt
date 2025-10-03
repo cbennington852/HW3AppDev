@@ -41,6 +41,7 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.num9).setOnClickListener {calcText.text = buildString { append(calcText.text.toString()); append("9"); } }
         findViewById<Button>(R.id.decimal).setOnClickListener {calcText.text = buildString { append(calcText.text.toString()); append("."); } }
 
+        // add a comment
         //////////////////////////////////////////////////////////////////
         // Calculator buttons
         //////////////////////////////////////////////////////////////////
