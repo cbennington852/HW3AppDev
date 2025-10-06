@@ -1,6 +1,7 @@
 package com.cpsc322.hw3appdev
 
 import android.os.Bundle
+import android.util.Log
 import android.widget.Button
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
@@ -47,13 +48,13 @@ class MainActivity : AppCompatActivity() {
         //////////////////////////////////////////////////////////////////
         // :: means member refrence signature.
         addOperation(calcText , findViewById<Button>(R.id.divide) ,
-            {num1: Double , num2 : Double -> num1 / num2}
+            {num1: Double , num2 : Double -> num2 / num1 }
         )
         addOperation(calcText , findViewById<Button>(R.id.multiply) ,
             {num1: Double , num2 : Double -> num1 * num2}
         )
         addOperation(calcText , findViewById<Button>(R.id.subtract) ,
-            {num1: Double , num2 : Double -> num1 - num2}
+            {num1: Double , num2 : Double -> num2 - num1}
         )
         addOperation(calcText , findViewById<Button>(R.id.add) ,
             {num1: Double , num2 : Double -> num1 + num2}
@@ -74,6 +75,7 @@ class MainActivity : AppCompatActivity() {
         //save the current operator... and then see what result is on the equal's click.
         // conduct whatever operation we want to do.
         val calcText = findViewById<TextView>(R.id.calcText)
+
         // clear previous operation.
         if (previous_num != "" && calcText.text.toString() != "") {
             // get numbers
@@ -100,6 +102,9 @@ class MainActivity : AppCompatActivity() {
      * Adds a button to perform a operation for the nums.
      */
     fun addOperation(calcText : TextView, currButton : Button ,operation : (Double, Double) -> Double) {
+        Log.d("Previous num" , previous_num)
+        //Log.d("Current oepration" , currentOperation.toString())
+        Log.d("Curr text" , calcText.toString())
         // save the previous number, unless there is one, then do divides.
         currButton.setOnClickListener {
             // set prev as current .. clear current
